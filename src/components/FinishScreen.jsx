@@ -1,4 +1,4 @@
-function FinishScreen({ points, maxPoints, dispatch }) {
+function FinishScreen({ points, maxPoints, timeUp, dispatch }) {
   const percent = Math.round((points / maxPoints) * 100)
 
   let message = 'Keep practicing. Review the lecture and try again.'
