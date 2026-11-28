@@ -23,8 +23,7 @@ function PlayerCard() {
   }
 
   function addBadge() {
-    badges.push('Badge ' + (badges.length + 1))
-    setBadges(badges)
+    setBadges([...badges, 'Badge ' + (badges.length + 1)])
   }
 
   let shownName = name
@@ -55,7 +54,7 @@ function PlayerCard() {
           Earn a badge
         </button>
       </div>
-      {badges.length && (
+      {badges.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-2">
           {badges.map((b) => (
             <li key={b} className="rounded-full bg-white px-3 py-1 text-sm">
