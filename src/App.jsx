@@ -10,12 +10,18 @@ import Progress from './components/Progress.jsx'
 import FinishScreen from './components/FinishScreen.jsx'
 import Timer from './components/Timer.jsx'
 
-import PlayerCard from './bughunt/PlayerCard.jsx'   // with the other imports
-<PlayerCard />                                      // on the line after <Header />
-
 function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
-  const { questions, status, index, answer, points, secondsLeft } = state
+  const {
+    questions,
+    status,
+    index,
+    answer,
+    points,
+    secondsLeft,
+    hidden,
+    fiftyUsed,
+  } = state
   const [scores, setScores] = useLocalStorage('leaderboard', [])
   const [difficulty, setDifficulty] = useLocalStorage('difficulty', 'normal')
  
@@ -74,6 +80,8 @@ function App() {
                 question={questions[index]}
                 answer={answer}
                 isLast={index === questions.length - 1}
+                hidden={hidden}
+                fiftyUsed={fiftyUsed}
                 dispatch={dispatch}
               />
             </>
