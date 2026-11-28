@@ -23,6 +23,6 @@ For each bug: what you saw, why it happened, and how you fixed it.
 
 Bug 1: The page rendered completely blank and the Console showed a "Too many re-renders" error. This happened because `onClick={giveBonus()}` called `giveBonus()` immediately during render instead of passing the function reference, triggering `setXp` in an infinite loop. I fixed it by removing the parentheses so it reads `onClick={giveBonus}`.
 Bug 2: Typing a single letter into the player name input caused the box to immediately lose focus. This happened because `NameField` was defined inside `PlayerCard`, causing React to treat it as a brand-new component type on every render and unmount/remount the `<input>`. I fixed it by moving `NameField` above `PlayerCard` and passing `name` and `setName` as props.
-Bug 3:
+Bug 3: Clicking "Bonus +5 XP" only added 1 XP instead of 5 XP. This happened because state updates in React are batched using the current render's state snapshot, so `setXp(xp + 1)` evaluated `0 + 1` five times in the loop. I fixed it by using a functional updater (`setXp((x) => x + 1)`) so each iteration reads the latest pending state.
 Bug 4:
 Bug 5:
