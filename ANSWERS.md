@@ -16,7 +16,7 @@ P6: B, because timer unmounts on the finish screen, and React runs its cleanup f
 P7: B, because StrictMode runs a setup-cleanup setup cycle, but the first interval is cleared, so one interval remains and ticks once per real second.
 P8: B, because each call to useLocalStorage creates its own state. A new localStorage write does not automatically update the other component until it re-renders and reads it again.
 P9: C, because Strict Mode runs each re-render twice, and typing Ana triggers three name-state updates.
-P10: 
+P10: B, because Header is outside the provider, so useContext returns the default null, and destructuring difficulty from null throws. Actually: blank page, Console says it cannot read/destructure difficulty of null. Must mention: outside the provider the value is null.
 
 ## Part C · Bug hunt
 For each bug: what you saw, why it happened, and how you fixed it.
