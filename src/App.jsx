@@ -10,6 +10,9 @@ import Progress from './components/Progress.jsx'
 import FinishScreen from './components/FinishScreen.jsx'
 import Timer from './components/Timer.jsx'
 
+import PlayerCard from './bughunt/PlayerCard.jsx'   // with the other imports
+<PlayerCard />                                      // on the line after <Header />
+
 function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
   const { questions, status, index, answer, points, secondsLeft } = state
