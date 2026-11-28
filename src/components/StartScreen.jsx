@@ -4,7 +4,18 @@ import Leaderboard from './Leaderboard.jsx'
 
 const LEVELS = ['easy', 'normal', 'hard']
 
-function StartScreen({ count, scores, dispatch }) {
+function shuffle(list) {
+  const copy = [...list]
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const temp = copy[i]
+    copy[i] = copy[j]
+    copy[j] = temp
+  }
+  return copy
+}
+
+function StartScreen({ count, scores, questions, dispatch }) {
   const { difficulty, setDifficulty } = useContext(SettingsContext)
   const seconds = SECONDS_PER_QUESTION[difficulty]
 
@@ -41,7 +52,11 @@ function StartScreen({ count, scores, dispatch }) {
         <button
           type="button"
           onClick={() =>
-            dispatch({ type: 'start', secondsPerQuestion: seconds })
+            dispatch({
+              type: 'start',
+              secondsPerQuestion: seconds,
+              questions: shuffle(questions),
+            })
           }
           className="mt-6 cursor-pointer rounded-lg bg-[#8B1C2C] px-8 py-3 font-semibold text-white hover:bg-[#6E1522]"
         >

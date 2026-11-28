@@ -57,6 +57,7 @@ function App() {
             <StartScreen
               count={questions.length}
               scores={scores}
+              questions={questions}
               dispatch={dispatch}
             />
           )}
